@@ -24,14 +24,12 @@ file sealed class Endpoint : Endpoint<CreatePermissionCommand>
     public override async Task HandleAsync(CreatePermissionCommand req, CancellationToken ct)
     {
         var permission = await _mediator.Send(req, ct);
-        await SendCreatedAtAsync<Application.Permissions.Details.Endpoint>(new { permission.Id }, new PermissionResponse
+        await Send.CreatedAtAsync($"/permissions/{permission.Id}", new PermissionResponse
             {
                 Id = permission.Id,
                 Name = permission.Name,
                 Meta = permission.Meta
-            },
-            generateAbsoluteUrl: true,
-            cancellation: ct);
+            });
     }
 }
 

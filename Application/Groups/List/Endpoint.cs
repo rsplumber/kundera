@@ -25,7 +25,7 @@ file sealed class Endpoint : EndpointWithoutRequest<PageableResponse<GroupsRespo
     {
         var query = new GroupsQuery();
         var response = await _mediator.Send(query, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

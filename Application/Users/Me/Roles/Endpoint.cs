@@ -30,7 +30,7 @@ file sealed class Endpoint : EndpointWithoutRequest<List<UserRoleResponse>>
             UserId = _currentUserService.User().Id
         }, ct);
 
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

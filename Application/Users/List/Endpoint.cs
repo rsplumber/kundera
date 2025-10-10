@@ -26,7 +26,7 @@ file sealed class Endpoint : Endpoint<UsersQuery, PageableResponse<UsersResponse
     {
         var response = await _mediator.Send(req, ct);
 
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

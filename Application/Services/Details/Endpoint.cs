@@ -26,7 +26,7 @@ internal sealed class Endpoint : Endpoint<ServiceQuery, ServiceResponse>
     {
         var response = await _mediator.Send(req, ct);
 
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

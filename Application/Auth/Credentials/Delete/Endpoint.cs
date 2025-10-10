@@ -23,7 +23,7 @@ file sealed class Endpoint : Endpoint<DeleteCredentialCommand>
     public override async Task HandleAsync(DeleteCredentialCommand req, CancellationToken ct)
     {
         await _mediator.Send(req, ct);
-        await SendNoContentAsync(ct);
+        await Send.NoContentAsync();
     }
 }
 

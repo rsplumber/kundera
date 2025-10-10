@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<ServicePermissionsQuery, List<PermissionsR
     public override async Task HandleAsync(ServicePermissionsQuery req, CancellationToken ct)
     {
         var response = await _mediator.Send(req, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

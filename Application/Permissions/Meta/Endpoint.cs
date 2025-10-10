@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<ChangePermissionMetaCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 

@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<RevokeUserRoleCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendNoContentAsync(ct);
+        await Send.NoContentAsync();
     }
 }
 

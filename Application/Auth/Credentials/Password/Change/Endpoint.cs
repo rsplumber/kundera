@@ -23,7 +23,7 @@ file sealed class Endpoint : Endpoint<CredentialChangePasswordCommand>
     public override async Task HandleAsync(CredentialChangePasswordCommand req, CancellationToken ct)
     {
         await _mediator.Send(req, ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 

@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<GroupQuery, GroupResponse>
     {
         var response = await _mediator.Send(req, ct);
 
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

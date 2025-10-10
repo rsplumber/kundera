@@ -24,7 +24,7 @@ internal sealed class RoleEndpoint : Endpoint<AssignUserRoleCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 

@@ -26,7 +26,7 @@ file sealed class Endpoint : Endpoint<CreateGroupCommand>
     {
         var group = await _mediator.Send(req, ct);
 
-        await SendAsync(new GroupResponse
+        await Send.ResponseAsync(new GroupResponse
         {
             Id = group.Id,
             Description = group.Description,

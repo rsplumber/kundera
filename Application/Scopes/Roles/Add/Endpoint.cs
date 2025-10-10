@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<AddScopeRoleCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 

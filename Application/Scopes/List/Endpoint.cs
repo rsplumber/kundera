@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<ScopesQuery, PageableResponse<ScopesRespon
     public override async Task HandleAsync(ScopesQuery req, CancellationToken ct)
     {
         var response = await _mediator.Send(req, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

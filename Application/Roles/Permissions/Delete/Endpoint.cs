@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<DeleteRolePermissionCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendNoContentAsync(ct);
+        await Send.NoContentAsync();
     }
 }
 

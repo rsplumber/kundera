@@ -25,7 +25,7 @@ internal sealed class Endpoint : Endpoint<PermissionQuery, PermissionResponse>
     {
         var response = await _mediator.Send(req, ct);
 
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

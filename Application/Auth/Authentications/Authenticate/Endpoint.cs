@@ -32,7 +32,7 @@ file sealed class Endpoint : Endpoint<Request, Certificate>
                 IpAddress = HttpContext.Request.IpAddress(),
             },
             ct);
-        await SendOkAsync(certificate, ct);
+        await Send.OkAsync(certificate);
     }
 }
 

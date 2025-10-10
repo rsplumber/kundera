@@ -35,16 +35,24 @@ file sealed class Endpoint : Endpoint<Request, AuthorizeResponse>
             HttpContext.Request.UserAgent(),
             ct);
 
-        var authorizationResult = authorizeResponse.Code switch
+        switch (authorizeResponse.Code)
         {
-            200 => SendOkAsync(authorizeResponse, ct),
-            401 => SendStringAsync(UnAuthorizedMessage, authorizeResponse.Code, cancellation: ct),
-            403 => SendStringAsync(ForbiddenMessage, authorizeResponse.Code, cancellation: ct),
-            440 => SendStringAsync(SessionExpiredMessage, authorizeResponse.Code, cancellation: ct),
-            _ => SendStringAsync(UnAuthorizedMessage, 401, cancellation: ct)
-        };
-
-        await authorizationResult;
+            case 200:
+                await Send.OkAsync(authorizeResponse);
+                break;
+            case 401:
+                await Send.ResponseAsync(authorizeResponse, 401);
+                break;
+            case 403:
+                await Send.ResponseAsync(authorizeResponse, 403);
+                break;
+            case 440:
+                await Send.ResponseAsync(authorizeResponse, 440);
+                break;
+            default:
+                await Send.ResponseAsync(authorizeResponse, 401);
+                break;
+        }
     }
 }
 

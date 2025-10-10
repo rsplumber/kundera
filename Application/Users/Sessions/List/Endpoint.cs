@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<UserSessionsQuery, List<UserSessionRespons
     public override async Task HandleAsync(UserSessionsQuery req, CancellationToken ct)
     {
         var response = await _mediator.Send(req, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

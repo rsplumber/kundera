@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<UserUsernameExistsQuery, UserUsernameExist
     public override async Task HandleAsync(UserUsernameExistsQuery req, CancellationToken ct)
     {
         var response = await _mediator.Send(req, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

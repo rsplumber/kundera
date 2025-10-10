@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<DeleteScopeCommand>
     {
         await _mediator.Send(req, ct);
 
-        await SendNoContentAsync(ct);
+        await Send.NoContentAsync();
     }
 }
 

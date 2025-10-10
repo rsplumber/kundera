@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<UserUsernameCredentialQuery, UserUsernameC
     public override async Task HandleAsync(UserUsernameCredentialQuery req, CancellationToken ct)
     {
         var response = await _mediator.Send(req, ct);
-        await SendOkAsync(response, ct);
+        await Send.OkAsync(response);
     }
 }
 

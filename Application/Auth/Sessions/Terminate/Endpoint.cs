@@ -24,7 +24,7 @@ file sealed class Endpoint : Endpoint<TerminateSessionCommand>
     public override async Task HandleAsync(TerminateSessionCommand req, CancellationToken ct)
     {
         await _mediator.Send(req, ct);
-        await SendNoContentAsync(ct);
+        await Send.NoContentAsync();
     }
 }
 

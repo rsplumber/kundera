@@ -22,7 +22,7 @@ file sealed class Endpoint : Endpoint<CreateBasicCredentialCommand>
     public override async Task HandleAsync(CreateBasicCredentialCommand req, CancellationToken ct)
     {
         await _mediator.Send(req, ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 

@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<CreateUserCommand>
     public override async Task HandleAsync(CreateUserCommand req, CancellationToken ct)
     {
         var user = await _mediator.Send(req, ct);
-        await SendAsync(new UserResponse
+        await Send.ResponseAsync(new UserResponse
         {
             Id = user.Id,
             Status = user.Status.ToString(),

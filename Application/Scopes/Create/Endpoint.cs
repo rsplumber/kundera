@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<CreateScopeCommand>
     public override async Task HandleAsync(CreateScopeCommand req, CancellationToken ct)
     {
         var scope = await _mediator.Send(req, ct);
-        await SendAsync(new ScopeResponse
+        await Send.ResponseAsync(new ScopeResponse
         {
             Id = scope.Id,
             Name = scope.Name,

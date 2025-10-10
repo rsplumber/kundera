@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<CreateServiceCommand>
     public override async Task HandleAsync(CreateServiceCommand req, CancellationToken ct)
     {
         var service = await _mediator.Send(req, ct);
-        await SendAsync(new ServiceResponse
+        await Send.ResponseAsync(new ServiceResponse
         {
             Id = service.Id,
             Name = service.Name,

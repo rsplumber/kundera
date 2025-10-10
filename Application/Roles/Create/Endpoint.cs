@@ -26,7 +26,7 @@ file sealed class Endpoint : Endpoint<CreateRoleCommand>
     {
         var role = await _mediator.Send(req, ct);
 
-        await SendAsync(new RoleResponse
+        await Send.ResponseAsync(new RoleResponse
         {
             Id = role.Id,
             Name = role.Name

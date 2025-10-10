@@ -25,7 +25,7 @@ file sealed class Endpoint : Endpoint<Request>
         var credentials = await _credentialRepository.FindByUsernameAsync(req.Username, ct);
         var credential = credentials.FirstOrDefault(credential => credential.Username == req.Username && credential.Password.Check(req.Password));
         if (credential is null) throw new WrongUsernamePasswordException();
-        await SendOkAsync(ct);
+        await Send.OkAsync();
     }
 }
 
