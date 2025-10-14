@@ -110,7 +110,7 @@ public class CreateUserEndpoint : Endpoint<CreateUserRequest, CreateUserResponse
 - Messaging: RabbitMQ via CAP; Kafka and others are pluggable.
 - Caching: In‑memory L1 + Redis L2 with event‑driven invalidation.
 
-See `Docs/TECHNICAL.md` for detailed configuration, environment variables, and architecture notes.
+See [TECHNICAL](Docs/TECHNICAL.md) for detailed configuration, environment variables, and architecture notes.
 
 ## Comparison
 
@@ -119,7 +119,7 @@ Kundera focuses on modularity, self‑hosting, and performance:
 - Multi‑level caching and stateless session validation
 - Clean abstractions to swap data and messaging providers
 
-For the full feature matrix, see `Docs/COMPARISON.md`.
+For the full feature matrix, see [COMPARISON](Docs/COMPARISON.md).
 
 ## Client libraries
 
@@ -132,17 +132,17 @@ Client SDKs and integrations live under `KunderaNet/`:
 
 ## Deployment
 
-- Dockerfile provided; the container exposes port `1002`.
-- For Kubernetes and advanced setups, see `Docs/TECHNICAL.md`.
+- [Dockerfile](Dockerfile) provided; the container exposes port `1002`.
+- For Kubernetes and advanced setups, see [TECHNICAL](Docs/TECHNICAL.md).
 
 ## Monitoring
 
-- Health checks and metrics endpoints available; see `Docs/TECHNICAL.md` and `Docs/TROUBLESHOOTING.md`.
+- Health checks and metrics endpoints available; see [TECHNICAL](Docs/TECHNICAL.md) and [TROUBLESHOOTING](Docs/TROUBLESHOOTING.md).
 
 ## Contributing
 
-Contributions are welcome. Please read `CONTRIBUTING.md` and open an issue or pull request.
+Contributions are welcome. Please read [CONTRIBUTING](CONTRIBUTING.md) and open an issue or pull request.
 
 ## License
 
-This project is licensed under the MIT License — see `LICENSE`.
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
