@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace KunderaNet.Authorization.Swagger.Extensions
@@ -18,19 +18,10 @@ namespace KunderaNet.Authorization.Swagger.Extensions
                     Description = "Input your token to access this API",
                 });
 
-            options.AddSecurityRequirement(new OpenApiSecurityRequirement
+            options.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
             {
                 {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "KunderaToken",
-                        },
-                        Name = "KunderaToken",
-                        In = ParameterLocation.Header,
-                    },
+                    new OpenApiSecuritySchemeReference("KunderaToken", doc),
                     new List<string>()
                 },
             });
